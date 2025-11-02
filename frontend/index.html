@@ -57,6 +57,14 @@
     </style>
 </head>
 <body>
+    <!-- Language Switcher -->
+    <div style="text-align: right; padding: 10px;">
+        <select onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+        </select>
+    </div>
+
     <h1>Welcome to My Blog</h1>
     
     <!-- Login Section -->
@@ -87,7 +95,60 @@
         </div>
     </div>
 
-        <script>
+    <script>
+        // Multi-language translations object
+        const translations = {
+            en: {
+                welcome: "Welcome to My Blog",
+                login: "Login",
+                email: "Email",
+                password: "Password",
+                createPost: "Create New Post",
+                postTitle: "Post Title", 
+                postContent: "Post Content",
+                myPosts: "My Posts",
+                logout: "Logout"
+            },
+            fr: {
+                welcome: "Bienvenue sur Mon Blog",
+                login: "Connexion",
+                email: "E-mail",
+                password: "Mot de passe",
+                createPost: "Créer un Nouveau Post",
+                postTitle: "Titre du Post",
+                postContent: "Contenu du Post",
+                myPosts: "Mes Posts",
+                logout: "Déconnexion"
+            }
+        };
+
+        // Function to change language dynamically
+        function changeLanguage(lang) {
+            // Update main elements text content
+            document.querySelector('h1').textContent = translations[lang].welcome;
+            document.querySelector('button[onclick="login()"]').textContent = translations[lang].login;
+            document.querySelector('input[type="email"]').placeholder = translations[lang].email;
+            document.querySelector('input[type="password"]').placeholder = translations[lang].password;
+            
+            // Update post creation form placeholders
+            const postTitle = document.getElementById('postTitle');
+            const postContent = document.getElementById('postContent');
+            if (postTitle) postTitle.placeholder = translations[lang].postTitle;
+            if (postContent) postContent.placeholder = translations[lang].postContent;
+            
+            // Update section headers
+            const headers = document.querySelectorAll('h2, h3');
+            headers.forEach(header => {
+                if (header.textContent.includes('Login')) header.textContent = translations[lang].login;
+                if (header.textContent.includes('Create New Post')) header.textContent = translations[lang].createPost;
+                if (header.textContent.includes('My Posts')) header.textContent = translations[lang].myPosts;
+            });
+
+            // Update logout button
+            const logoutBtn = document.querySelector('button[onclick="logout()"]');
+            if (logoutBtn) logoutBtn.textContent = translations[lang].logout;
+        }
+
         let currentUser = null;
         let editingPostId = null;
 
